@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umme Hany Aroz Shanda | Full-Stack Developer & Author</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0F1D' stroke='%23D4AF37' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' font-family='Arial, sans-serif' font-size='36' font-weight='bold' fill='%23D4AF37' text-anchor='middle' dominant-baseline='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0A0F1D;
+      --surface: rgba(19, 27, 46, 0.78);
+      --surface-solid: #131B2E;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.22);
+      --text: #F5F2EB;
+      --muted: #9AA5B8;
+      --border: rgba(212, 175, 55, 0.28);
+      --radius: 16px;
+      --green: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(56, 86, 150, 0.20), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.08), transparent 45%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 15, 29, 0.9);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 610px;
+      margin-bottom: 20px;
+    }
+
+    .hero-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .hero-role-pill {
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      color: var(--text);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0A0F1D;
+      border-color: var(--gold);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* 3D Hero Card */
+    .hero-card-wrap {
+      perspective: 1000px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(19, 27, 46, 0.92), rgba(10, 15, 29, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--gold);
+    }
+
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 66px 0;
+    }
+
+    .section-head {
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 span {
+      color: var(--gold);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Clean Browser-Frame Header for Platform Cards (no image box) */
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 16px;
+      background: rgba(7, 11, 22, 0.92);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dot.red { background: #EF4444; }
+    .dot.yellow { background: #F59E0B; }
+    .dot.green { background: #10B981; }
+
+    .browser-url {
+      margin-left: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .card-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .card-link {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Canva / Design Gallery Banner */
+    .design-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* 3D Rotating Book Carousel */
+    .carousel-section {
+      text-align: center;
+    }
+
+    .scene {
+      width: 210px;
+      height: 290px;
+      margin: 48px auto 78px;
+      perspective: 1400px;
+      position: relative;
+    }
+
+    .carousel {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .book-card {
+      position: absolute;
+      width: 200px;
+      height: 280px;
+      left: 5px;
+      top: 5px;
+      background: linear-gradient(160deg, #1A243F 0%, #0E1526 100%);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+      backface-visibility: hidden;
+    }
+
+    .book-pen {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding-bottom: 6px;
+      width: 100%;
+    }
+
+    .book-center {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .book-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .book-genre {
+      font-size: 0.72rem;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+      line-height: 1.25;
+    }
+
+    .book-mark {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      padding: 40px 0 56px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 18px 0 12px;
+    }
+
+    .social-row a {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 52px;
+      }
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .scene {
+        transform: scale(0.84);
+        margin: 26px auto 52px;
+      }
+    }
+  </style>
+<style>
+html,body{overflow-x:clip}
+@media (max-width:600px){#story .st-stage{width:74vw}}
+#story{height:420vh;position:relative}
+.st-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,var(--gold-soft),transparent 65%)}
+.st-cap{text-align:center;padding:0 20px;min-height:90px}
+.st-cap h2{color:var(--gold);margin:0 0 6px}.st-cap p{color:var(--muted);margin:0}
+.st-stage{perspective:1400px;width:min(560px,82vw,70vh)}
+.st-lap{transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(var(--ry,-22deg))}
+.st-lid{aspect-ratio:16/10;background:#05070d;border:10px solid #2a3042;border-radius:14px 14px 4px 4px;transform-origin:bottom;transform:rotateX(var(--lid,-88deg));position:relative;overflow:hidden}
+.st-scr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4%;padding:7%;font:600 clamp(11px,2vw,17px)/1.4 ui-monospace,monospace;color:var(--text);background:var(--surface-solid);opacity:0;transition:opacity .4s}
+.st-scr.on{opacity:1}.st-scr b{color:var(--gold);font-size:1.45em}
+.st-base{height:200px;margin:0 -4%;background:linear-gradient(#20263a,#3a4158);border-radius:4px 4px 16px 16px;transform-origin:top;transform:rotateX(82deg);margin-bottom:-160px;position:relative}
+.st-base:before{content:"";position:absolute;inset:14px 8% 74px;background:repeating-linear-gradient(90deg,#111624 0 6%,transparent 6% 7%);-webkit-mask:repeating-linear-gradient(#000 0 16px,transparent 16px 21px);mask:repeating-linear-gradient(#000 0 16px,transparent 16px 21px)}
+.st-base:after{content:"";position:absolute;bottom:12px;left:36%;width:28%;height:50px;border:1px solid #6b7390;border-radius:8px}
+@media (prefers-reduced-motion:reduce){#story{height:auto;padding:60px 0}.st-pin{position:static;height:auto}.st-lap{transform:none}.st-lid{transform:none}.st-scr{transition:none}}
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand-wrap">
+        <span class="brand">SHANDA AROZ</span>
+        <span class="brand-sub">Writer & Developer</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#platforms">Platforms</a>
+        <a href="#labs">Creative Labs</a>
+        <a href="#designs">Canva Gallery</a>
+        <a href="#books">Books (Uhasa)</a>
+        <a href="#contact">Contact</a>
+        <span class="status-pill"><span class="status-dot"></span>Available for Work</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Remote Full-Stack Lead & Author</span>
+        <h1>Umme Hany <span>Aroz Shanda</span></h1>
+        <p>
+          Full-Stack Web Developer with 8+ years of remote experience building Symfony 7.4, Python/Django,
+          and Wix platforms. I also do technical writing, non-fiction writing, SEO blogs, poetry, and publish
+          serialized fiction under the pen name <strong>Uhasa</strong>.
+        </p>
+        <div class="hero-roles">
+          <span class="hero-role-pill">Technical Writing</span>
+          <span class="hero-role-pill">Non-Fiction</span>
+          <span class="hero-role-pill">SEO Blogs</span>
+          <span class="hero-role-pill">Poetry</span>
+          <span class="hero-role-pill">Published Novels</span>
+        </div>
+        <div class="cta-group">
+          <a href="#platforms" class="btn btn-primary">Explore My Work</a>
+          <a href="mailto:annyflower7@gmail.com" class="btn btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-card-wrap">
+        <div class="hero-card" id="tiltCard">
+          <h3 style="color: var(--gold); margin-bottom: 6px;">Quick Snapshot</h3>
+          <p style="font-size: 0.9rem; color: var(--muted);">
+            MSc & BSc in Computer Science & Engineering. Based in Dhaka, Bangladesh (UTC+6 Global Remote Ready).
+          </p>
+          <div class="stat-grid">
+            <div class="stat">
+              <strong>8+ Yrs</strong>
+              <span>Remote Engineering</span>
+            </div>
+            <div class="stat">
+              <strong>12+</strong>
+              <span>Deployed UI Labs</span>
+            </div>
+            <div class="stat">
+              <strong>11</strong>
+              <span>Serialized Novels</span>
+            </div>
+            <div class="stat">
+              <strong>5+</strong>
+              <span>Devs Mentored</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Platforms (Clean Dark Browser Cards) -->
+    <div id="story"><div class="st-pin">
+<div class="st-cap" aria-live="polite"><h2 id="stH">Hello, I’m Shanda</h2><p id="stP">Developer and author, based in Dhaka.</p></div>
+<div class="st-stage"><div class="st-lap" id="stLap"><div class="st-lid"><div class="st-scr on"><b>Umme Hany Aroz Shanda</b><span>Full-stack developer</span><span>Writer, pen name Uhasa</span></div><div class="st-scr"><b>MNFLR Portal</b><span>Suflek</span><span>Math-Suflek</span></div><div class="st-scr"><b>12 live UI components</b><span>Book covers and logos</span><span>Social media graphics</span></div><div class="st-scr"><b>11 novels</b><span>Romance and fantasy</span><span>Let’s build something</span></div></div><div class="st-base"></div></div></div>
+</div></div>
+    <section id="platforms">
+      <div class="section-head">
+        <h2>Flagship <span>Web Platforms</span></h2>
+        <p>Production applications and live client websites architected, deployed, and maintained end to end.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="browser-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="browser-url">MNFLR Portal</span>
+          </div>
+          <div class="card-body">
+            <h3>MNFLR Portal</h3>
+            <p>Full-stack portal for clients, attorneys, and therapists to share documents and track case progress, built with Symfony 7.4 on DigitalOcean.</p>
+            <div class="tags">
+              <span class="tag">Symfony 7.4</span>
+              <span class="tag">DigitalOcean</span>
+              <span class="tag">Full-Stack</span>
+            </div>
+            <p>Private portal, not open to the public.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="browser-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="browser-url">mnfamilylawreform.org</span>
+          </div>
+          <div class="card-body">
+            <h3>Minnesota Family Law Reform</h3>
+            <p>Public advocacy website managed on Wix with legislative resources, classes, campaigns, and ongoing SEO blog updates.</p>
+            <div class="tags">
+              <span class="tag">Wix</span>
+              <span class="tag">Wix Studio</span>
+              <span class="tag">Web Management</span>
+            </div>
+            <a class="card-link" href="https://mnfamilylawreform.org/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="browser-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="browser-url">suflek.com</span>
+          </div>
+          <div class="card-body">
+            <h3>Suflek</h3>
+            <p>Educational platform showcasing courses, pricing, enrollment workflows, and certification workshops.</p>
+            <div class="tags">
+              <span class="tag">Symfony</span>
+              <span class="tag">WordPress</span>
+              <span class="tag">Frontend</span>
+            </div>
+            <a class="card-link" href="https://suflek.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="browser-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="browser-url">math.suflek.com/login</span>
+          </div>
+          <div class="card-body">
+            <h3>Math-Suflek</h3>
+            <p>Login-protected math learning platform powered by Python/SymPy parsing, MathQuill inputs, XeLaTeX PDF generation, and Braintree payments.</p>
+            <div class="tags">
+              <span class="tag">Python / SymPy</span>
+              <span class="tag">XeLaTeX</span>
+              <span class="tag">Braintree</span>
+            </div>
+            <a class="card-link" href="https://math.suflek.com/login" target="_blank" rel="noopener">Open Login Page →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Creative Labs (12 GitHub Pages UI Projects) -->
+    <section id="labs">
+      <div class="section-head">
+        <h2>Creative <span>Labs</span></h2>
+        <p>12 live HTML, CSS, and JavaScript interactive UI components deployed on GitHub Pages.</p>
+      </div>
+
+      <div class="grid-3" id="labsGrid"></div>
+    </section>
+
+    <!-- Canva Design Gallery -->
+    <section id="designs">
+      <div class="design-panel">
+        <div>
+          <h2 style="font-size: 1.9rem; margin-bottom: 6px;">Canva <span style="color: var(--gold);">Design Gallery</span></h2>
+          <p style="color: var(--muted); max-width: 650px;">
+            Browse my organized Google Drive design portfolio featuring book covers, brand assets, marketing graphics, and promotional visuals.
+          </p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Book Cover</span>
+          <span class="pill">Social Media Posts</span>
+          <span class="pill">YouTube Thumbnail</span>
+          <span class="pill">Flyer & Certificate</span>
+          <span class="pill">Infographic</span>
+          <span class="pill">Logo</span>
+          <span class="pill">Videos</span>
+        </div>
+        <div>
+          <a href="https://drive.google.com/drive/folders/1jHcPMi3w2Km91FGcpC-FhaaAbJ1la8aC?usp=drive_link" target="_blank" rel="noopener" class="btn btn-primary">
+            Open Google Drive Portfolio →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Book Carousel -->
+    <section id="books" class="carousel-section">
+      <div class="section-head" style="margin-left: auto; margin-right: auto;">
+        <h2>Published Books <span>by Uhasa</span></h2>
+        <p style="margin: 0 auto;">Selected serialized novels published under the pen name <strong>Uhasa</strong>.</p>
+      </div>
+
+      <div class="scene">
+        <div class="carousel" id="bookCarousel"></div>
+      </div>
+
+      <div class="carousel-controls">
+        <button class="btn btn-ghost" id="prevBook">← Previous</button>
+        <button class="btn btn-primary" id="toggleRotate">Pause Rotation</button>
+        <button class="btn btn-ghost" id="nextBook">Next →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <h3 style="color: var(--text); font-size: 1.3rem;">Let's Build Something Great</h3>
+      <div class="social-row">
+        <a href="mailto:annyflower7@gmail.com">annyflower7@gmail.com</a>
+        <a href="https://www.linkedin.com/in/umme-hany-aroz-shanda/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/shanda0409" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://gitlab.com/shanda_anny" target="_blank" rel="noopener">GitLab</a>
+      </div>
+      <p style="font-size: 0.85rem;">© 2026 Umme Hany Aroz Shanda (Uhasa). Built with clean HTML, CSS & JS.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Subtle 3D tilt on Hero Card
+    const tiltCard = document.getElementById('tiltCard');
+    if (tiltCard) {
+      tiltCard.addEventListener('mousemove', (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y / rect.height) - 0.5) * -12;
+        const ry = ((x / rect.width) - 0.5) * 12;
+        tiltCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // 12 Creative Labs Projects
+    const labs = [
+      { title: "Inverted Border Radius Profile Card", desc: "Cutout avatar profile card with follower stats and dark burgundy theme.", url: "https://shanda0409.github.io/inverted-border-radius-profile-card/", tags: ["HTML", "CSS"] },
+      { title: "3D Real Glassmorphism Testimonials Card", desc: "Layered frosted-glass quote card over a vibrant gradient backdrop.", url: "https://shanda0409.github.io/3d-real-glassmorphism-testimonials-card/", tags: ["CSS", "Glassmorphism"] },
+      { title: "Simple Black Calculator", desc: "Dark neumorphic calculator with glowing green and orange action buttons.", url: "https://shanda0409.github.io/simple-black-calculator/", tags: ["JS", "Neumorphism"] },
+      { title: "Simple Word Quiz", desc: "Interactive multiple-choice vocabulary quiz interface.", url: "https://shanda0409.github.io/simple-word-quiz/", tags: ["HTML", "JS"] },
+      { title: "Login & Register Frontend", desc: "Glassmorphic login modal over a sci-fi desert landscape.", url: "https://shanda0409.github.io/login-register-frontend/", tags: ["UI", "Glassmorphism"] },
+      { title: "Animated Working Analog Clock", desc: "Neumorphic square frame with dark-dial live analog clock and gradient ring.", url: "https://shanda0409.github.io/animated-working-analog-clock/", tags: ["CSS", "JS"] },
+      { title: "Animated Login & Registration Form", desc: "Dark slate neumorphic Sign Up card with bright cyan-teal accents.", url: "https://shanda0409.github.io/animated-login-registration-form/", tags: ["CSS", "UI"] },
+      { title: "3D Animated Login Form", desc: "Beveled light-gray 3D card with angled directional drop shadow.", url: "https://shanda0409.github.io/3d-animated-login-form/", tags: ["3D CSS", "UI"] },
+      { title: "Animated Social Share Menu", desc: "Radial expanding social icon wheel on a green-to-blue gradient.", url: "https://shanda0409.github.io/animated-social-share-menu/", tags: ["CSS", "JS"] },
+      { title: "Water Drop Cards", desc: "Three organic blob-shaped soft UI cards with colorful action buttons.", url: "https://shanda0409.github.io/water-drop-card/", tags: ["CSS", "Soft UI"] },
+      { title: "Tip Calculator", desc: "Dark burgundy bill splitter calculating tip percentage and per-person totals.", url: "https://shanda0409.github.io/calculate-tip/", tags: ["JS", "Utility"] },
+      { title: "Animated Profile Card", desc: "Interactive dark card featuring grayscale-to-color hover reveal and skill tiers.", url: "https://shanda0409.github.io/profile-card/", tags: ["HTML", "CSS"] }
+    ];
+
+    const labsGrid = document.getElementById('labsGrid');
+    labs.forEach((item) => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-body">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <a class="card-link" href="${item.url}" target="_blank" rel="noopener">Live Demo →</a>
+        </div>
+      `;
+      labsGrid.appendChild(card);
+    });
+
+    // 3D Rotating Book Carousel (Pen Name: Uhasa) with Genres
+    const books = [
+      { title: "Bought by the Mafia Lord's Heart", genre: "Dark Mafia Romance" },
+      { title: "Soul", genre: "Contemporary Romance" },
+      { title: "The Unstoppable Dragon Marshal", genre: "Urban Fantasy & Action" },
+      { title: "My Husband Is My Ex's Billionaire Uncle", genre: "Billionaire Romance" },
+      { title: "Tuberose", genre: "Contemporary Drama" },
+      { title: "My Red and Green Flag Alphas", genre: "Paranormal Romance" },
+      { title: "Surrounded by Your Embrace", genre: "Emotional Romance" },
+      { title: "Revenge on My Fated Mate", genre: "Werewolf / Fantasy" },
+      { title: "Fortune", genre: "Romance & Drama" },
+      { title: "Gripped by My Father's Mafia Friend", genre: "Mafia Romance" },
+      { title: "The Day His Ex Returns, My Marriage Ends", genre: "Billionaire / Drama" }
+    ];
+
+    const carousel = document.getElementById('bookCarousel');
+    const step = 360 / books.length;
+    const radius = 385;
+    let currentIndex = 0;
+    let autoRotate = true;
+    let timer;
+
+    books.forEach((book, i) => {
+      const card = document.createElement('div');
+      card.className = 'book-card';
+      card.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
+      card.innerHTML = `
+        <div class="book-pen">Uhasa</div>
+        <div class="book-center">
+          <div class="book-title">${book.title}</div>
+          <div class="book-genre">${book.genre}</div>
+        </div>
+        <div class="book-mark">Published Novel</div>
+      `;
+      carousel.appendChild(card);
+    });
+
+    function updateCarousel() {
+      carousel.style.transform = `rotateY(${-currentIndex * step}deg)`;
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (autoRotate) {
+          currentIndex++;
+          updateCarousel();
+        }
+      }, 3200);
+    }
+
+    document.getElementById('nextBook').addEventListener('click', () => {
+      currentIndex++;
+      updateCarousel();
+      resetTimer();
+    });
+
+    document.getElementById('prevBook').addEventListener('click', () => {
+      currentIndex--;
+      updateCarousel();
+      resetTimer();
+    });
+
+    const toggleBtn = document.getElementById('toggleRotate');
+    toggleBtn.addEventListener('click', () => {
+      autoRotate = !autoRotate;
+      toggleBtn.textContent = autoRotate ? 'Pause Rotation' : 'Resume Rotation';
+      resetTimer();
+    });
+
+    updateCarousel();
+    resetTimer();
+  </script>
+<script>
+(()=>{const cap=[["Hello, I\u2019m Shanda", "Developer and author, based in Dhaka."], ["Web platforms", "Sites I\u2019ve built and maintain."], ["Creative labs and design", "Interface experiments and graphics."], ["Stories by Uhasa", "Serialized fiction."]],box=document.getElementById('story'),lap=document.getElementById('stLap'),scr=box.querySelectorAll('.st-scr'),h=document.getElementById('stH'),p=document.getElementById('stP');
+let cur=0,wait=false;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){wait=false;const r=box.getBoundingClientRect();
+const t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1)));
+if(!still){const o=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/(innerHeight*.9)));
+lap.style.setProperty('--lid',(-88+88*o)+'deg');lap.style.setProperty('--ry',(-22+44*t)+'deg');}
+const i=Math.min(3,Math.floor(t*4));
+if(i!==cur){cur=i;scr.forEach((e,n)=>e.classList.toggle('on',n===i));h.textContent=cap[i][0];p.textContent=cap[i][1];}}
+addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(draw)}},{passive:true});addEventListener('resize',draw);draw();})();
+</script>
+</body>
+</html>
